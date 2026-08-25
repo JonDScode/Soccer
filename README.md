@@ -78,4 +78,4 @@ Navegación del dashboard: eliges **torneo/liga → temporada** y de ahí ves la
 
 Para la pestaña del **Mundial 2026 en vivo**: registrarse gratis en [football-data.org](https://www.football-data.org/client/register) y exportar la key como `FOOTBALL_DATA_TOKEN` (o pegarla en la app).
 
-Ver [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) para el catálogo completo de fuentes, [docs/ROADMAP.md](docs/ROADMAP.md) para el plan del proyecto, y [docs/DATOS_CLUB_PEQUENO.md](docs/DATOS_CLUB_PEQUENO.md) para cómo se genera el dato profesional y cómo replicarlo en un club amateur con poco presupuesto.
+Ver [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) para el catálogo completo de fuentes, [docs/ROADMAP.md](docs/ROADMAP.md) para el plan del proyecto, [docs/DATOS_CLUB_PEQUENO.md](docs/DATOS_CLUB_PEQUENO.md) para cómo se genera el dato profesional y cómo replicarlo en un club amateur con poco presupuesto, y [docs/PLATAFORMA_STAFF_DEPORTIVO.md](docs/PLATAFORMA_STAFF_DEPORTIVO.md) para la visión a largo plazo: convertir esto en una plataforma de decisión para el staff técnico de un club (táctico + físico + médico).
