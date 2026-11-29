@@ -1,0 +1,15 @@
+# Tema del dashboard. Los colores salen de src/soccer/viz.py (COLOR_A, COLOR_B, INK)
+# para que el cromo de Streamlit y los graficos hablen el mismo idioma: hasta ahora
+# los graficos eran azul/naranja y los botones el rojo #FF4B4B por defecto.
+#
+# base="light" es deliberado: PLOTLY_LAYOUT en app/streamlit_app.py usa
+# template="plotly_white" fijo. Fijando el tema claro, ese hardcode pasa a ser
+# correcto en vez de un bug en modo oscuro.
+
+[theme]
+base = "light"
+primaryColor = "#1a78cf"            # viz.COLOR_A
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f3f5"
+textColor = "#212529"               # viz.INK
+font = "sans serif"

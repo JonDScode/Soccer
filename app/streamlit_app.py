@@ -114,6 +114,8 @@ STR = {
         "m_press": "Presiones", "m_recov": "Recuperaciones", "m_assists": "Asistencias",
         "m_actions": "Acciones",
         "involvement": "Participación por tramos de 5 min", "actions_y": "Acciones",
+        "kpi_matches": "Partidos", "kpi_goals_pm": "Goles por partido",
+        "kpi_xg_pm": "xG por partido", "kpi_conv": "Conversión",
         "map_title": "Mapa del torneo: producción vs concesión de peligro (por 90 min)",
         "xg_for": "xG a favor por 90'", "xg_against": "xG en contra por 90'",
         "map_cap": "Arriba-derecha = genera mucho y concede poco. Tamaño del punto = partidos jugados.",
@@ -195,6 +197,8 @@ STR = {
         "m_press": "Pressures", "m_recov": "Recoveries", "m_assists": "Assists",
         "m_actions": "Actions",
         "involvement": "Involvement per 5-min window", "actions_y": "Actions",
+        "kpi_matches": "Matches", "kpi_goals_pm": "Goals per match",
+        "kpi_xg_pm": "xG per match", "kpi_conv": "Conversion",
         "map_title": "Tournament map: danger created vs conceded (per 90 min)",
         "xg_for": "xG for per 90'", "xg_against": "xG against per 90'",
         "map_cap": "Top-right = creates a lot, concedes little. Dot size = matches played.",
@@ -573,6 +577,18 @@ def tab_tournament(t: dict, m: pd.DataFrame, s_all: pd.DataFrame, r: pd.DataFram
 
     # las tandas de penales (period 5) no cuentan como tiros ni goles en las stats oficiales
     s = s_all.query("period < 5")
+
+    # Fila de KPIs: va aquí y no encima del cuadro porque arriba todavía no sabemos
+    # si hay event data (el return de results_only corta antes).
+    k = metrics.tournament_kpis(m, s)
+    cards = [(t["kpi_matches"], f"{k['pj']}", None),
+             (t["goals_lbl"], f"{k['goles']}", f"{k['goles'] - k['xg']:+.1f} vs xG"),
+             (t["kpi_goals_pm"], f"{k['goles_pp']:.2f}", None),
+             (t["kpi_xg_pm"], f"{k['xg_pp']:.2f}", None),
+             (t["kpi_conv"], f"{k['conversion']:.1f}%", None)]
+    for col, (label, value, delta) in zip(st.columns(len(cards)), cards):
+        with col.container(border=True):
+            st.metric(label, value, delta)
 
     xg_for = s.groupby("team").xg.sum()
     against = []

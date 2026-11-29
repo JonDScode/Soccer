@@ -46,6 +46,26 @@ def player_match_stats(events: pd.DataFrame, player: str) -> dict:
     }
 
 
+def tournament_kpis(matches: pd.DataFrame, shots: pd.DataFrame) -> dict:
+    """Cifras de cabecera de un torneo, para la fila de KPIs del dashboard.
+
+    `shots` debe llegar ya sin tandas de penales (period < 5): no cuentan como
+    tiros ni goles en las estadísticas oficiales, solo deciden el ganador.
+    La diferencia goles - xG es la lectura interesante: por encima de cero el
+    torneo definió mejor de lo que sus ocasiones prometían.
+    """
+    pj, tiros = len(matches), len(shots)
+    goles, xg = int(shots.is_goal.sum()), float(shots.xg.sum())
+    return {
+        "pj": pj,
+        "goles": goles,
+        "xg": xg,
+        "goles_pp": goles / pj if pj else 0.0,
+        "xg_pp": xg / pj if pj else 0.0,
+        "conversion": goles / tiros * 100 if tiros else 0.0,
+    }
+
+
 def player_activity(events: pd.DataFrame, player: str, bin_min: int = 5) -> pd.DataFrame:
     """Acciones del jugador por ventana de tiempo — su 'pulso' a lo largo del partido."""
     g = events[(events.player_name == player) & (events.period <= 4)].copy()
