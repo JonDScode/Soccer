@@ -2,7 +2,7 @@
 
 Devuelve una etiqueta <img> con la bandera servida por flagcdn.com (Flagpedia),
 porque los emojis de bandera no se renderizan en Windows. Cubre los participantes
-de los Mundiales 1958-2023 (M y F) y la Euro 2024. Selecciones desaparecidas
+de los Mundiales 1958-2023 (M y F), las Euros 2020 y 2024 y la Copa América 2024. Selecciones desaparecidas
 usan la bandera del estado sucesor más cercano.
 """
 
@@ -38,6 +38,7 @@ ISO = {
     "United Arab Emirates": "ae", "United States": "us", "Uruguay": "uy",
     "Vietnam": "vn", "Wales": "gb-wls", "West Germany": "de",
     "Yugoslavia": "rs", "Zaire": "cd", "Zambia": "zm",
+    "Finland": "fi", "North Macedonia": "mk", "Venezuela": "ve",
 }
 
 

@@ -104,7 +104,7 @@ STR = {
         "flow_cap": "Posesión aproximada por proporción de pases en cada ventana — el proxy "
                     "estándar con event data. Las líneas punteadas marcan los goles.",
         "momentum_title": "Match momentum (xT) — quién genera amenaza, minuto a minuto",
-        "momentum_cap": "Modelo xT (expected threat) propio, entrenado con los 314 partidos del "
+        "momentum_cap": "Modelo xT (expected threat) propio, entrenado con los 398 partidos del "
                         "proyecto: cada pase o conducción vale la diferencia de peligro entre la "
                         "zona de origen y la de destino. Media móvil de 4 minutos — la versión "
                         "abierta del gráfico de momentum de las transmisiones del Mundial.",
@@ -187,7 +187,7 @@ STR = {
         "flow_cap": "Possession approximated by pass share per window — the standard proxy "
                     "with event data. Dotted lines mark goals.",
         "momentum_title": "Match momentum (xT) — who is creating threat, minute by minute",
-        "momentum_cap": "Our own xT (expected threat) model, trained on the project's 314 matches: "
+        "momentum_cap": "Our own xT (expected threat) model, trained on the project's 398 matches: "
                         "each pass or carry is worth the danger difference between its origin and "
                         "destination zones. 4-minute rolling mean — the open version of the "
                         "broadcast momentum graph.",
@@ -409,7 +409,9 @@ def tab_match(t: dict, m: pd.DataFrame, s_all: pd.DataFrame):
     if m.empty:
         st.info(t["no_data"])
         return
-    m = m.copy()
+    # el ingestor incremental añade en el orden de StatsBomb: sin ordenar, el
+    # selector no abriría en la final
+    m = m.sort_values("date", kind="stable").copy()
     m["label"] = m.stage + " · " + m.home_team + " " + m.home_score.astype(str) \
         + "-" + m.away_score.astype(str) + " " + m.away_team
     label = st.selectbox(t["match"], m.label, index=len(m) - 1)

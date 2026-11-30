@@ -37,7 +37,7 @@ Token de football-data.org: `FOOTBALL_DATA_TOKEN` en `.env` (gitignoreado) o en 
 
 ## Fuentes de datos
 
-- **StatsBomb Open Data**: event data (Mundiales 2018/2022 y clásicos 1958-1990, Euro 2024, femeninos 2019/2023...). Coordenadas 120x80.
+- **StatsBomb Open Data**: event data (Mundiales 2018/2022 y clásicos 1958-1990, Euros 2020 y 2024, Copa América 2024, femeninos 2019/2023...). Coordenadas 120x80. Comprobado el 30-nov-2026: igual a lo publicado; sin eventos del Mundial 2026 todavía.
 - **Fjelstul World Cup DB**: resultados completos 1930-2022 (masc.) y 1991-2019 (fem.), con tandas de penales.
 - **football-data.org (API v4, free tier)**: resultados del Mundial 2026 ya ingestados al parquet. El event data del 2026 **no es público** aún.
 
@@ -63,6 +63,10 @@ se agrega con el botón "Agregar más torneos" de la app o con `download_statsbo
 `docs/ROADMAP.md` (Fase 3 forecasting, 4 scouting por similitud, 5 tiempo real) y, a largo plazo,
 `docs/PLATAFORMA_STAFF_DEPORTIVO.md` (fases 7-12). El primer paso acordado para la plataforma es un piloto de un
 solo caso de uso con el club de su amigo (carga física o informe de rival), sobre datos sintéticos primero.
+
+El servicio comercial (análisis de vídeo para clubes) vive aparte, en el repo privado
+`JonDScode/soccer-analytics-platform` (carpeta hermana `../soccer-analytics-platform`). Este repo es solo
+portafolio con Streamlit: no se mezcla código ni datos entre ambos.
 
 ## graphify
 
